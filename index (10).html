@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf3fc">
+<title>Futura PFEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#7fb3e8;--blue2:#cfe3f7;--navy:#24364b;--bg:#f4f8fc;--white:#fff;--muted:#718096;--green:#24845b;--red:#b54747;--shadow:0 8px 26px #29415b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:14px/1.55 Poppins,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;border-radius:12px;padding:9px 13px;background:#eaf3fc;cursor:pointer}button:hover{filter:brightness(.97)}button.primary{background:var(--blue);font-weight:600}button.danger{background:#fff0f0;color:var(--red)}button.small{padding:6px 9px;font-size:12px}
+input,select,textarea{border:1px solid #d8e6f4;border-radius:11px;background:#fff;padding:10px;width:100%;outline:none}textarea{min-height:85px;resize:vertical}label{display:block;font-weight:500;margin:10px 0 5px}.muted,small{color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font-size:23px}h2{font-size:19px}h3{font-size:15px}
+#layout{min-height:100vh}aside{position:fixed;inset:0 auto 0 0;width:235px;background:#fff;border-right:1px solid #e2edf7;padding:18px 13px;overflow:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 8px 18px;font-weight:700;font-size:18px}.brandmark{width:38px;height:38px;border-radius:13px;background:var(--blue2);display:grid;place-items:center;color:#315a83}
+.profile-mini{display:flex;align-items:center;gap:10px;padding:12px 8px;margin-bottom:12px;background:#f5f9fd;border-radius:15px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#dceafa;display:grid;place-items:center;font-weight:700;color:#52769b;overflow:hidden}.profile-mini strong{display:block;font-size:13px}
+nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#40546b;padding:10px 12px;border-radius:12px;margin:3px 0}nav a.active,nav a:hover{background:#eaf3fc;color:#244d75;font-weight:600}
+main{margin-left:235px;padding:25px;max-width:1500px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.topbar h1{margin:0}.top-actions{display:flex;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-bottom:14px}.panel,.stat{background:#fff;border-radius:18px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px}.stat{margin:0}.stat .num{font-size:27px;font-weight:700;margin-top:4px}.stat .hint{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf2f7}.row:last-child{border:0}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.tag{display:inline-block;background:#edf5fc;border-radius:20px;padding:3px 8px;font-size:11px}.tag.red{background:#fff0f0;color:var(--red)}.tag.green{background:#eaf7f0;color:var(--green)}
+.progress{height:8px;background:#e7f0f9;border-radius:10px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--blue);border-radius:10px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button.selected{background:var(--blue);font-weight:600}
+.flashcard{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;border:1px solid #dceafa;border-radius:20px;background:linear-gradient(145deg,#fff,#f2f8fe);margin:12px 0}.flashcard .side{font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.flashcard .content{font-size:19px;font-weight:600;max-width:700px;margin:15px auto}.flashcard .explain{font-size:13px;color:#596d82;max-width:700px}
+.actions-center{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.subject-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.subject{border:1px solid #e4edf6;border-radius:14px;padding:13px;background:#fff;text-align:left}
+.topic{padding:10px 0;border-bottom:1px solid #edf2f7;display:flex;gap:12px;align-items:center;justify-content:space-between}.topic span{flex:1}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(30px,1fr));gap:5px}.calendar div{background:#f7fafd;border-radius:10px;min-height:65px;padding:6px;font-size:11px}.calendar .dayhead{min-height:auto;background:transparent;text-align:center;font-weight:600}.calendar button{width:100%;padding:3px;margin-top:4px;font-size:10px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(520px,94vw);box-shadow:0 15px 60px #172b4233}dialog::backdrop{background:#172b4266}.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
+#toast{position:fixed;right:15px;bottom:15px;background:#24364b;color:#fff;padding:12px 16px;border-radius:12px;display:none;z-index:20;max-width:90vw}
+.empty{padding:20px;text-align:center;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:800px){aside{position:sticky;inset:0;width:100%;height:auto;padding:8px 10px;border-right:0;border-bottom:1px solid #e2edf7} .brand{display:none}.profile-mini{display:none}nav{display:flex;overflow-x:auto;gap:4px}nav a{white-space:nowrap;padding:8px 10px;font-size:12px}main{margin:0;padding:15px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions input{flex:1}}
+</style>
+</head>
+<body>
+<div id="layout">
+<aside>
+ <div class="brand"><span class="brandmark">FP</span> FUTURA PFEM</div>
+ <div class="profile-mini"><img id="sideAvatar" class="avatar" alt="Foto do perfil"><div><strong id="sideName">Minha área</strong><small>Preparação PMPE</small></div></div>
+ <nav id="nav">
+  <a href="#inicio" data-page="inicio">Visão geral</a><a href="#edital" data-page="edital">Edital verticalizado</a>
+  <a href="#estudos" data-page="estudos">Registro de estudos</a><a href="#flashcards" data-page="flashcards">Flashcards</a>
+  <a href="#erros" data-page="erros">Caderno de erros</a><a href="#revisoes" data-page="revisoes">Revisões</a>
+  <a href="#simulados" data-page="simulados">Simulados</a><a href="#calendario" data-page="calendario">Calendário</a>
+  <a href="#perfil" data-page="perfil">Meu perfil</a>
+ </nav>
+</aside>
+<main>
+ <div class="topbar"><h1 id="pageTitle">Visão geral</h1><div class="top-actions"><input id="quickSearch" placeholder="Buscar assunto..." style="max-width:230px"><button class="primary" id="quickAdd">+ Adicionar</button></div></div>
+ <section id="view"></section>
+</main>
+</div>
+<dialog id="modal"><div id="modalBody"></div></dialog><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Configuração do projeto informado pela usuária. A chave publishable pode ser usada no navegador.
+   A segurança dos registros depende das políticas RLS do Supabase. */
+const SUPABASE_URL='https://vtfkyebcwxfeiiepqurv.supabase.co';
+const SUPABASE_KEY='sb_publishable_ZTuf0WXHmqoC59CihX4u4Q_XTDoHxla';
+const SUBJECTS=['Língua Portuguesa','História de Pernambuco','Raciocínio Lógico','Informática','Direito Constitucional','Direitos Humanos e Legislação Extravagante'];
+const EDITAL={
+'Língua Portuguesa':['Compreensão e interpretação de textos','Tipologias e gêneros textuais','Figuras de linguagem','Relações semânticas entre orações, períodos ou parágrafos','Ortografia oficial','Acentuação gráfica','Emprego das classes de palavras','Crase','Sintaxe da oração e do período','Funções do que e do se','Coesão textual','Pontuação','Concordância nominal e verbal','Regência nominal e verbal','Colocação pronominal','Formação de palavras','Significação das palavras','Variação linguística'],
+'História de Pernambuco':['Ocupação e colonização','Capitanias hereditárias e Duarte Coelho','Economia açucareira','Formação de Olinda e Recife','Presença holandesa e Maurício de Nassau','Insurreição Pernambucana','Guerra dos Mascates','Revolução Pernambucana de 1817','Confederação do Equador','Guerra dos Cabanos','Revolução Praieira','Pernambuco republicano','Cultura popular pernambucana'],
+'Raciocínio Lógico':['Proposições e conectivos lógicos','Quantificadores e falácias','Argumentação lógica','Inferências, deduções e equivalências','Diagramas lógicos','Princípio multiplicativo','Permutações, arranjos e combinações','Probabilidade'],
+'Informática':['Internet e intranet','Navegadores e serviços de internet','Computação em nuvem','Segurança da informação','Malwares e phishing','Criptografia e autenticação','Backup e restauração','Arquivos, pastas e programas','Windows 11','Microsoft Office 2019','LibreOffice 7'],
+'Direito Constitucional':['Princípios fundamentais','Direitos e garantias fundamentais','Direitos individuais e coletivos','Direitos sociais','Nacionalidade e direitos políticos','Remédios constitucionais','Organização do Estado','Repartição de competências','Administração Pública','Militares dos Estados','Organização dos Poderes','Defesa do Estado e das instituições democráticas'],
+'Direitos Humanos e Legislação Extravagante':['Teoria geral dos direitos humanos','Evolução histórica e gerações','Tratados internacionais de direitos humanos','Declaração Universal dos Direitos Humanos','Pacto de San José da Costa Rica','Estatuto da Criança e do Adolescente','Abuso de Autoridade','Lei de Tortura','Lei Maria da Penha','Crimes de preconceito racial','Crimes ambientais','Crimes hediondos','Lei de Drogas','Estatuto dos Policiais Militares de Pernambuco','Estatuto da Pessoa Idosa','Estatuto da Juventude']
+};
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const addDays=(date,n)=>{let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const br=d=>d?d.split('-').reverse().join('/'):'';
+const percent=(a,b)=>b?Math.round(a*100/b):0;
+let DB={contents:[],reviews:[],topic_status:[],exams:[],attempts:[],activity:[],cards:[]},user=null,page='inicio',cardFilter='todos',cardSubject='Todas',cardWeek='todas',activeCard=null,showAnswer=false,calendarDate=new Date(),profileName='Minha área',profilePhoto='';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
+async function query(p){const {data,error}=await p;if(error)throw error;return data}
+async function loadAll(){
+ const names=Object.keys(DB);for(const name of names){let q=sb.from(name).select('*');if(name==='activity')q=q.order('at',{ascending:false}).limit(40);if(name==='reviews')q=q.order('due');if(name==='cards')q=q.order('due');DB[name]=await query(q)}
+}
+async function logActivity(text){try{await query(sb.from('activity').insert({text}))}catch(e){console.warn('Atividade não registrada',e)}}
+function statusTopic(code){return DB.topic_status.find(x=>x.code===code)?.status||0}
+function topicRows(){return SUBJECTS.flatMap((s,i)=>EDITAL[s].map((topic,j)=>({subject:s,topic,code:(i+1)+'.'+(j+1)})))}
+function getContent(id){return DB.contents.find(c=>c.id===id)||{}}
+function openModal(title,body){$('#modalBody').innerHTML=`<h2>${title}</h2>${body}`;$('#modal').showModal()}
+function closeModal(){$('#modal').close()}
+function field(name,label,type='text',value='',required=false,extra=''){return `<label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${extra}>`}
+function selectField(name,label,options,value=''){return `<label>${label}</label><select name="${name}">${options.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
+function modalForm(title,fields,save){openModal(title,`<form id="dataForm">${fields}<div class="form-actions"><button type="button" id="cancelModal">Cancelar</button><button class="primary">Salvar</button></div></form>`);$('#cancelModal').onclick=closeModal;$('#dataForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await save(Object.fromEntries(new FormData(e.target)));closeModal();await refresh()}catch(err){toast('Erro: '+err.message);b.disabled=false}}}
+async function refresh(){await loadAll();render()}
+function shell(title,html){$('#pageTitle').textContent=title;$('#view').innerHTML=html;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===page))}
+function stat(title,num,hint=''){return `<div class="stat"><div class="muted">${title}</div><div class="num">${num}</div><div class="hint">${hint}</div></div>`}
+function progress(p){return `<div class="progress"><span style="width:${p}%"></span></div>`}
+function renderHome(){
+ const topics=topicRows(),studied=topics.filter(t=>statusTopic(t.code)>0).length,open=DB.reviews.filter(r=>!r.done_on),late=open.filter(r=>r.due<today()).length,done=DB.reviews.filter(r=>r.done_on).length;
+ const exams=DB.attempts.filter(a=>a.done_on),avg=exams.length?Math.round(exams.reduce((s,a)=>s+Number(a.correct||0),0)/exams.reduce((s,a)=>s+Number(a.questions||0),0)*100):0;
+ shell('Visão geral',`<div class="grid">${stat('Progresso do edital',percent(studied,topics.length)+'%',studied+' de '+topics.length+' tópicos marcados')}${stat('Revisões pendentes',open.length,late+' atrasadas')}${stat('Flashcards',DB.cards.length,'Cartões cadastrados')}${stat('Simulados realizados',exams.length,avg+'% de aproveitamento em questões')}</div>
+ <div class="grid"><div class="panel"><h3>Progresso do edital</h3>${progress(percent(studied,topics.length))}<b>${percent(studied,topics.length)}%</b><p class="muted">${topics.length-studied} tópicos ainda não marcados como estudados.</p></div><div class="panel"><h3>Revisões concluídas</h3><div class="num" style="font-size:27px">${done}</div><p class="muted">Continue mantendo a regularidade.</p></div></div>
+ <div class="panel"><div class="row"><h3>Próximas revisões</h3><a href="#revisoes">Ver todas</a></div>${open.slice(0,6).map(r=>`<div class="row"><span><b>${esc(getContent(r.content_id).topic||'Conteúdo')}</b><br><small>${esc(getContent(r.content_id).subject||'')} · ${r.n}ª revisão · ${br(r.due)}</small></span><button class="small primary" data-action="complete-review" data-id="${r.id}">Concluir</button></div>`).join('')||'<div class="empty">Nenhuma revisão pendente.</div>'}</div>
+ <div class="panel"><h3>Atividade recente</h3>${DB.activity.slice(0,8).map(a=>`<div class="row"><span>${esc(a.text)}</span><small>${a.at?new Date(a.at).toLocaleDateString('pt-BR'):''}</small></div>`).join('')||'<div class="empty">Suas atividades aparecerão aqui.</div>'}</div>`);
+}
+function renderEdict(){
+ const groups=SUBJECTS.map(s=>{const rows=topicRows().filter(t=>t.subject===s),n=rows.filter(t=>statusTopic(t.code)>0).length;return `<div class="panel"><div class="row"><div><h3>${s}</h3><small>${n} de ${rows.length} tópicos marcados</small></div><b>${percent(n,rows.length)}%</b></div>${progress(percent(n,rows.length))}${rows.map(t=>{let st=statusTopic(t.code);return `<div class="topic"><span><small>${t.code}</small> ${esc(t.topic)}</span><select data-topic="${t.code}" aria-label="Status do tópico"><option value="0" ${st===0?'selected':''}>Não estudado</option><option value="1" ${st===1?'selected':''}>Já estudei</option><option value="2" ${st===2?'selected':''}>Revisado</option></select></div>`}).join('')}</div>`}).join('');
+ shell('Edital verticalizado',`<p class="muted">Marque o andamento de cada assunto. Os estados ficam salvos na sua conta.</p>${groups}`);
+}
+function renderStudies(){
+ shell('Registro de estudos',`<div class="panel"><div class="row"><div><h3>Conteúdos estudados</h3><small>Ao cadastrar um conteúdo, o sistema agenda revisões para 7, 15, 30 e 45 dias.</small></div><button class="primary" data-action="new-content">+ Registrar estudo</button></div>${DB.contents.map(c=>`<div class="row"><span><b>${esc(c.topic)}</b><br><small>${esc(c.subject)} · ${br(c.studied_on)}</small>${c.notes?`<br><small>${esc(c.notes)}</small>`:''}</span><div class="row-actions"><button class="small" data-action="edit-content" data-id="${c.id}">Editar</button><button class="small danger" data-action="delete-content" data-id="${c.id}">Excluir</button></div></div>`).join('')||'<div class="empty">Nenhum conteúdo cadastrado ainda.</div>'}</div>`);
+}
+function contentForm(c={}){
+ const fields=`${selectField('subject','Disciplina',SUBJECTS,c.subject||SUBJECTS[0])}${field('topic','Assunto','text',c.topic||'',true)}${field('studied_on','Data do estudo','date',c.studied_on||today(),true)}<label>Observações</label><textarea name="notes">${esc(c.notes||'')}</textarea>`;
+ modalForm(c.id?'Editar conteúdo':'Registrar conteúdo',fields,async v=>{
+  let saved;if(c.id)saved=await query(sb.from('contents').update(v).eq('id',c.id).select().single());else saved=await query(sb.from('contents').insert(v).select().single());
+  if(!c.id){const rows=[7,15,30,45].map((n,i)=>({content_id:saved.id,n:i+1,due:addDays(v.studied_on,n)}));await query(sb.from('reviews').insert(rows));await logActivity('Registrou estudo: '+v.topic)}
+  else await logActivity('Atualizou estudo: '+v.topic);
+ });
+}
+function weekBounds(offset=0){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+offset*7);const start=d.toISOString().slice(0,10);d.setDate(d.getDate()+6);return [start,d.toISOString().slice(0,10)]}
+function filteredCards(){return DB.cards.filter(c=>{const subjectOk=cardSubject==='Todas'||c.code.startsWith(SUBJECTS.indexOf(cardSubject)+1+'.');const dueOk=cardFilter==='todos'||(cardFilter==='vencidos'&&c.due<=today())||(cardFilter==='futuros'&&c.due>today());let weekOk=true;if(cardWeek!=='todas'){const offset=cardWeek==='passada'?-1:cardWeek==='proxima'?1:0,[a,b]=weekBounds(offset);weekOk=c.due>=a&&c.due<=b}return subjectOk&&dueOk&&weekOk})}
+function renderCards(){
+ const cards=filteredCards();if(activeCard&&!cards.some(c=>c.id===activeCard))activeCard=null;
+ const current=cards.find(c=>c.id===activeCard)||cards[0];if(current)activeCard=current.id;
+ const subjectOptions=['Todas',...SUBJECTS];
+ const content=current?`<div class="flashcard"><div class="side">${showAnswer?'Resposta':'Pergunta'} · ${esc(current.code)}</div><div class="content">${esc(showAnswer?current.answer:current.question)}</div>${showAnswer&&current.why?`<div class="explain">${esc(current.why)}</div>`:''}</div>
+ <div class="actions-center">${!showAnswer?'<button class="primary" data-action="reveal">Revelar resposta</button>':`<button data-action="rate-card" data-rating="again" data-id="${current.id}">Preciso revisar</button><button class="primary" data-action="rate-card" data-rating="known" data-id="${current.id}">Já sei</button>`}</div>
+ <div class="row"><small>Vencimento: ${br(current.due)} · Intervalo: ${current.gap||0} dias · Erros: ${current.errors||0}</small><div class="row-actions"><button class="small" data-action="edit-card" data-id="${current.id}">Editar</button><button class="small danger" data-action="delete-card" data-id="${current.id}">Excluir</button></div></div>
+ <div class="row-actions" style="justify-content:center;margin-top:10px">${cards.map((c,i)=>`<button class="small ${c.id===current.id?'primary':''}" data-action="select-card" data-id="${c.id}">${i+1}</button>`).join('')}</div>`:'<div class="empty">Não há flashcards neste filtro. Adicione o primeiro cartão.</div>';
+ shell('Flashcards',`<div class="panel"><div class="row"><div><h3>Seu baralho</h3><small>${DB.cards.length} cartões salvos. O histórico permanece na sua conta.</small></div><button class="primary" data-action="new-card">+ Criar flashcard</button></div><div class="grid"><div>${selectField('cardSubject','Disciplina',subjectOptions,cardSubject)}</div><div>${selectField('cardFilter','Mostrar',['todos','vencidos','futuros'],cardFilter)}</div><div>${selectField('cardWeek','Semana de revisão',['todas','passada','atual','proxima'],cardWeek)}</div></div>${content}</div>
+ <div class="panel"><h3>Cartões por matéria</h3><div class="subject-list">${SUBJECTS.map(s=>{let n=DB.cards.filter(c=>c.code.startsWith(SUBJECTS.indexOf(s)+1+'.')).length;return `<button class="subject" data-action="filter-subject" data-subject="${esc(s)}"><b>${s}</b><br><small>${n} cartões</small></button>`}).join('')}</div></div>`);
+}
+function cardForm(c={}){
+ const subjectIndex=Math.max(0,parseInt((c.code||'1.1').split('.')[0],10)-1),subject=SUBJECTS[subjectIndex]||SUBJECTS[0];
+ const fields=`${selectField('subject','Disciplina',SUBJECTS,subject)}${field('topicCode','Código do assunto','text',c.code||'1.1',true)}<label>Pergunta</label><textarea name="question" required>${esc(c.question||'')}</textarea><label>Resposta</label><textarea name="answer" required>${esc(c.answer||'')}</textarea><label>Explicação complementar</label><textarea name="why">${esc(c.why||'')}</textarea>${field('due','Data para revisar','date',c.due||today(),true)}`;
+ modalForm(c.id?'Editar flashcard':'Novo flashcard',fields,async v=>{const payload={code:v.topicCode,question:v.question,answer:v.answer,why:v.why,due:v.due};if(c.id)await query(sb.from('cards').update(payload).eq('id',c.id));else await query(sb.from('cards').insert({...payload,gap:0,errors:0}));await logActivity((c.id?'Editou':'Criou')+' flashcard')});
+}
+async function rateCard(id,rating){const c=DB.cards.find(x=>x.id===id);if(!c)return;let gap=rating==='known'?([1,3,7,15,30,60][Math.min(Number(c.gap||0),5)]):1;let errors=Number(c.errors||0)+(rating==='known'?0:1);await query(sb.from('cards').update({gap,due:addDays(today(),gap),errors}).eq('id',id));await logActivity(rating==='known'?'Marcou flashcard como conhecido':'Enviou flashcard para revisão');showAnswer=false;await refresh()}
+function renderErrors(){
+ const errors=DB.cards.filter(c=>Number(c.errors||0)>0);
+ shell('Caderno de erros',`<div class="panel"><div class="row"><div><h3>Erros registrados</h3><small>Você pode usar os flashcards para registrar perguntas que errou e revisar depois.</small></div><button class="primary" data-action="new-card">+ Registrar erro</button></div>${errors.map(c=>`<div class="row"><span><b>${esc(c.question)}</b><br><small>${esc(c.code)} · ${Number(c.errors)} erro(s) · Próxima revisão ${br(c.due)}</small></span><button class="small" data-action="edit-card" data-id="${c.id}">Editar</button></div>`).join('')||'<div class="empty">Ainda não há erros registrados. Ao marcar um flashcard como “Preciso revisar”, o contador de erros aumenta.</div>'}</div>`);
+}
+function renderReviews(){
+ const list=[...DB.reviews].sort((a,b)=>a.due.localeCompare(b.due)),pending=list.filter(r=>!r.done_on),late=pending.filter(r=>r.due<today());
+ shell('Revisões',`<div class="grid">${stat('Pendentes',pending.length)}${stat('Atrasadas',late.length)}${stat('Concluídas',list.length-pending.length)}</div><div class="panel"><h3>Fila de revisões</h3>${list.map(r=>{const c=getContent(r.content_id);return `<div class="row"><span><b>${esc(c.topic||'Conteúdo removido')}</b><br><small>${esc(c.subject||'')} · ${r.n}ª revisão · ${br(r.due)}</small> ${r.done_on?'<span class="tag green">Concluída em '+br(r.done_on)+'</span>':r.due<today()?'<span class="tag red">Atrasada</span>':'<span class="tag">Pendente</span>'}</span>${r.done_on?'':`<button class="small primary" data-action="complete-review" data-id="${r.id}">Concluir</button>`}</div>`}).join('')||'<div class="empty">As revisões aparecerão aqui quando você cadastrar conteúdos.</div>'}</div>`);
+}
+function renderExams(){
+ shell('Simulados',`<div class="panel"><div class="row"><div><h3>Controle de simulados</h3><small>Registre questões, acertos, erros e nota da redação.</small></div><button class="primary" data-action="new-exam">+ Novo simulado</button></div>${DB.exams.map(ex=>{let attempts=DB.attempts.filter(a=>a.exam_id===ex.id).sort((a,b)=>(a.done_on||a.planned).localeCompare(b.done_on||b.planned));return `<div class="panel"><div class="row"><b>${esc(ex.name)} ${esc(ex.label||'')}</b><button class="small danger" data-action="delete-exam" data-id="${ex.id}">Excluir</button></div>${attempts.map(a=>`<div class="row"><span>${a.done_on?'Realizado em '+br(a.done_on):'Planejado para '+br(a.planned)}<br><small>${a.done_on?`${a.correct}/${a.questions} acertos, ${percent(a.correct,a.questions)}%, nota ${a.score||0}`:'Ainda não realizado'}</small></span><button class="small" data-action="edit-attempt" data-id="${a.id}" data-exam="${ex.id}">${a.done_on?'Editar':'Registrar resultado'}</button></div>`).join('')||'<small>Nenhuma tentativa cadastrada.</small>'}</div>`}).join('')||'<div class="empty">Cadastre seu primeiro simulado.</div>'}</div>`);
+}
+function renderCalendar(){
+ const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),cells=['D','S','T','Q','Q','S','S'].map(d=>`<div class="dayhead">${d}</div>`).join('');
+ const body=Array(first).fill('<div></div>').join('')+Array.from({length:days},(_,i)=>{let d=new Date(y,m,i+1,12),iso=d.toISOString().slice(0,10),count=DB.reviews.filter(r=>r.due===iso&&!r.done_on).length;return `<div><b>${i+1}</b>${count?`<br><span class="tag">${count} revisão(ões)</span>`:''}</div>`}).join('');
+ shell('Calendário',`<div class="panel"><div class="row"><button data-action="month" data-step="-1">Anterior</button><h3>${calendarDate.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</h3><button data-action="month" data-step="1">Próximo</button></div><div class="calendar">${cells}${body}</div></div><div class="panel"><h3>Próximos 30 dias</h3>${DB.reviews.filter(r=>!r.done_on&&r.due>=today()&&r.due<=addDays(today(),30)).sort((a,b)=>a.due.localeCompare(b.due)).map(r=>`<div class="row"><span>${esc(getContent(r.content_id).topic||'Conteúdo')}<br><small>${br(r.due)}</small></span></div>`).join('')||'<div class="empty">Nenhuma revisão nos próximos 30 dias.</div>'}</div>`);
+}
+function renderProfile(){
+ shell('Meu perfil',`<div class="panel"><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><img id="profilePreview" class="avatar" style="width:100px;height:100px" alt="Sua foto"><div><h3>${esc(profileName)}</h3><small>Personalize seu espaço de estudos.</small></div></div><form id="profileForm">${field('name','Como deseja ser chamada?','text',profileName,true)}<label>Foto de perfil</label><input type="file" name="photo" accept="image/*"><div class="form-actions"><button class="primary">Salvar perfil</button></div></form><p class="muted">A foto fica armazenada neste navegador. Para aparecer em outros dispositivos, será necessário configurar o armazenamento de arquivos do Supabase.</p></div><div class="panel"><h3>Sua conta</h3><p>${esc(user.email||'')}</p><button class="danger" data-action="logout">Sair da conta</button></div>`);
+ $('#profilePreview').src=profilePhoto||avatarPlaceholder();$('#profileForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);profileName=fd.get('name')||'Minha área';const f=fd.get('photo');if(f&&f.size){profilePhoto=await resizeImage(f);localStorage.setItem('futura_photo',profilePhoto)}localStorage.setItem('futura_name',profileName);updateProfile();renderProfile();toast('Perfil atualizado')};
+}
+function avatarPlaceholder(){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#dceafa"/><text x="50" y="59" text-anchor="middle" font-size="34" fill="#52769b">PF</text></svg>')}
+function resizeImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),max=320,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=img.width*scale;canvas.height=img.height*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.78))};img.onerror=reject;img.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)})}
+function updateProfile(){ $('#sideName').textContent=profileName;$('#sideAvatar').src=profilePhoto||avatarPlaceholder() }
+function render(){if(!user)return;profileName=localStorage.getItem('futura_name')||profileName;profilePhoto=localStorage.getItem('futura_photo')||profilePhoto;updateProfile();switch(page){case'edital':renderEdict();break;case'estudos':renderStudies();break;case'flashcards':renderCards();break;case'erros':renderErrors();break;case'revisoes':renderReviews();break;case'simulados':renderExams();break;case'calendario':renderCalendar();break;case'perfil':renderProfile();break;default:renderHome()}}
+async function completeReview(id){await query(sb.from('reviews').update({done_on:today()}).eq('id',id));await logActivity('Concluiu uma revisão');await refresh();toast('Revisão concluída')}
+function examForm(ex={}){
+ const fields=`${field('name','Nome do simulado','text',ex.name||'',true)}${field('label','Identificação','text',ex.label||'')}`;
+ modalForm('Novo simulado',fields,async v=>{await query(sb.from('exams').insert(v));await logActivity('Criou simulado: '+v.name)});
+}
+function attemptForm(examId,a={}){
+ const fields=`${field('planned','Data planejada','date',a.planned||today())}${field('done_on','Data de realização','date',a.done_on||today())}${field('questions','Total de questões','number',a.questions??60,true,'min="1"')}${field('correct','Acertos','number',a.correct??0,true,'min="0"')}${field('wrong','Erros','number',a.wrong??0,true,'min="0"')}${field('score','Nota objetiva','number',a.score??0,true,'min="0" step="any"')}${field('essay','Nota da redação','number',a.essay??0,false,'min="0" step="any"')}<label>Observações</label><textarea name="notes">${esc(a.notes||'')}</textarea>`;
+ modalForm('Resultado do simulado',fields,async v=>{if(+v.correct + +v.wrong>+v.questions)throw new Error('Acertos e erros não podem superar o total de questões.');const payload={...v,questions:+v.questions,correct:+v.correct,wrong:+v.wrong,score:+v.score,essay:v.essay?+v.essay:null};if(a.id)await query(sb.from('attempts').update(payload).eq('id',a.id));else await query(sb.from('attempts').insert({...payload,exam_id:examId}));await logActivity('Atualizou resultado de simulado')});
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;
+ try{
+ if(a==='new-content')contentForm();if(a==='edit-content')contentForm(DB.contents.find(x=>x.id===id));
+ if(a==='delete-content'){if(confirm('Excluir este conteúdo e suas revisões?')){await query(sb.from('reviews').delete().eq('content_id',id));await query(sb.from('contents').delete().eq('id',id));await logActivity('Excluiu conteúdo');await refresh()}}
+ if(a==='new-card')cardForm();if(a==='edit-card')cardForm(DB.cards.find(x=>x.id===id));
+ if(a==='delete-card'&&confirm('Excluir este flashcard?')){await query(sb.from('cards').delete().eq('id',id));await refresh()}
+ if(a==='reveal'){showAnswer=true;renderCards()}
+ if(a==='select-card'){activeCard=id;showAnswer=false;renderCards()}
+ if(a==='rate-card')await rateCard(id,b.dataset.rating);
+ if(a==='filter-subject'){cardSubject=b.dataset.subject;cardFilter='todos';activeCard=null;showAnswer=false;renderCards()}
+ if(a==='complete-review')await completeReview(id);
+ if(a==='new-exam')examForm();if(a==='edit-attempt')attemptForm(b.dataset.exam,DB.attempts.find(x=>x.id===id));
+ if(a==='delete-exam'&&confirm('Excluir simulado e tentativas?')){await query(sb.from('attempts').delete().eq('exam_id',id));await query(sb.from('exams').delete().eq('id',id));await refresh()}
+ if(a==='month'){calendarDate.setMonth(calendarDate.getMonth()+Number(b.dataset.step));renderCalendar()}
+ if(a==='logout'){await sb.auth.signOut();location.reload()}
+ }catch(err){toast('Não foi possível concluir: '+err.message)}
+});
+document.addEventListener('change',async e=>{
+ if(e.target.dataset.topic){const code=e.target.dataset.topic,status=Number(e.target.value);try{await query(sb.from('topic_status').upsert({code,status},{onConflict:'user_id,code'}));await logActivity('Atualizou tópico do edital '+code);await refresh()}catch(err){toast('Erro ao salvar tópico: '+err.message)}}
+ if(e.target.name==='cardSubject'){cardSubject=e.target.value;activeCard=null;showAnswer=false;renderCards()}
+ if(e.target.name==='cardFilter'){cardFilter=e.target.value;activeCard=null;showAnswer=false;renderCards()}
+ if(e.target.name==='cardWeek'){cardWeek=e.target.value;activeCard=null;showAnswer=false;renderCards()}
+});
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a[data-page]');if(a){page=a.dataset.page;location.hash=page;render()}});
+window.addEventListener('hashchange',()=>{page=location.hash.slice(1)||'inicio';render()});
+$('#quickAdd').onclick=()=>{if(page==='flashcards'||page==='erros')cardForm();else contentForm()};
+$('#quickSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const term=e.target.value.trim().toLowerCase();if(!term)return;page='edital';location.hash='edital';renderEdict();const matches=topicRows().filter(t=>(t.topic+' '+t.subject).toLowerCase().includes(term));$('#view').innerHTML=`<div class="panel"><h3>Resultados da busca</h3>${matches.map(t=>`<div class="row"><span>${esc(t.subject)} · ${esc(t.topic)}</span><small>${t.code}</small></div>`).join('')||'Nenhum resultado.'}</div>`}});
+function loginScreen(){document.body.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:20px"><form id="loginForm" class="panel" style="width:min(420px,100%)"><div class="brand"><span class="brandmark">FP</span> FUTURA PFEM</div><p class="muted">Entre para acessar seu espaço de estudos.</p><label>E-mail</label><input name="email" type="email" required><label>Senha</label><input name="password" type="password" minlength="6" required><div class="form-actions"><button type="button" id="signup">Criar conta</button><button class="primary">Entrar</button></div><p id="loginMsg" class="muted"></p></form></div>`;
+ $('#loginForm').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));try{const {error}=await sb.auth.signInWithPassword(v);if(error)throw error;location.reload()}catch(err){$('#loginMsg').textContent=err.message}};
+ $('#signup').onclick=async()=>{const v=Object.fromEntries(new FormData($('#loginForm')));try{const {error}=await sb.auth.signUp(v);if(error)throw error;$('#loginMsg').textContent='Cadastro enviado. Confira seu e-mail para confirmar a conta.'}catch(err){$('#loginMsg').textContent=err.message}};
+}
+async function boot(){try{const {data:{session}}=await sb.auth.getSession();if(!session){loginScreen();return}user=session.user;await loadAll();page=location.hash.slice(1)||'inicio';render();sb.auth.onAuthStateChange((_event,session)=>{if(!session)location.reload()})}catch(err){document.body.innerHTML=`<div style="padding:25px;font-family:Arial"><h2>Não foi possível carregar o Futura PFEM</h2><p>${esc(err.message)}</p><p>Confira se as tabelas têm políticas RLS permitindo que cada usuário acesse seus próprios registros.</p></div>`}}
+boot();
+</script>
+</body>
+</html>
